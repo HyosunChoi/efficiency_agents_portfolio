@@ -4,53 +4,60 @@
 
 **Hyosun Choi**
 
-My background is in data-driven business planning and digital service planning, and I am
-now extending it into AI transformation (AX). These three projects show how I define an
-operational problem, design the rules and workflow around it, and implement the solution
-with AI coding tools.
+Drawing on experience in data-driven business planning and digital service planning, I work on projects that use AI to improve and automate business processes.
+
+I analyzed how work is actually structured, defined the problems arising in repetitive tasks and decision-making, and designed and implemented the business logic, the way AI is applied and the execution process to solve them.
+
+This portfolio presents my experience in business automation, AI-based evaluation systems, and the design and implementation of agentic workflows.
 
 ## Projects
 
-### [Creative Evaluation Agent](projects/creative-evaluation/README.md)
+### [AI-based Ad Creative Evaluation Agent](projects/creative-evaluation/README.md)
 
-**Business question:** Which ad creative works, and why?
+**Objective:** Standardize ad creative evaluation criteria and support data-driven decisions
 
-**What I did:** Designed a quantitative and qualitative evaluation framework, built a Python evaluation engine and multimodal AI analysis, ran a blind Claude vs OpenAI benchmark on real creatives, and applied the results at work. Also designed the integrated evaluation workflow.
+**Key work:** Designed a quantitative and qualitative evaluation framework, implemented a Python evaluation engine and multimodal AI analysis, compared AI models and applied the results at work, designed the integrated evaluation workflow.
 
-### [Content Production Workflow](projects/content-workflow/README.md)
+### [AI-based Content Production Workflow](projects/content-workflow/README.md)
 
-**Business question:** How can AI models draft and check content without manual hand-offs?
+**Objective:** Automate the content production process and establish a review system for outputs
 
-**What I did:** Designed an agentic workflow based on operational needs at work, then built and verified it: two AI models plan, draft, review and revise, with human approval and clear stop conditions.
+**Key work:** Assigned roles across multiple AI models, designed the planning, drafting, review and iterative revision process, implemented and verified user approval and execution controls.
 
-### [Report Automation](projects/report-automation/README.md)
+### [Ad Performance Report Automation](projects/report-automation/README.md)
 
-**Business question:** How can recurring ad performance reporting be standardized?
+**Objective:** Standardize recurring performance reporting and reduce repetitive work
 
-**What I did:** Standardized the process and automated data extraction, validation and rule-based Excel reporting. Used for actual reporting at work.
+**Key work:** Automated data extraction, consistency checks and rule-based Excel report generation, and applied it at work.
 
-## My role
+## Core capabilities
 
-- **Problem definition:** analyzed day-to-day operations and identified where judgment was repetitive or inconsistent
-- **Requirements and business logic:** defined requirements and turned judgment criteria into explicit rules
-- **Workflow design:** decided what code, AI and people each handle, and where approval is needed
-- **Implementation:** built the solutions in Python using AI coding tools, and verified the behavior
+- **Process analysis and problem definition:** analyzed existing processes and identified areas needing improvement, such as repetitive work and inconsistent judgment criteria
+- **Requirements definition:** defined system requirements for each business purpose and the input and output data of each step
+- **Business logic design:** quantified the judgment criteria used at work and turned them into rules a system can process
+- **Agentic workflow design:** defined the role of each AI model, the work procedure, review criteria, and approval and stop conditions
+- **AI-assisted implementation and verification:** implemented Python-based systems with AI coding tools and verified their functions
 
-## How I design AI into a process
+## AX design principles
 
-| Type of work | Handled by |
+I separate the roles of programs, AI and people according to the nature of the work, and define the judgment criteria and responsibility of each step.
+
+| Performed by | Main role |
 |---|---|
-| Calculation, rule-based judgment, step transitions | Code |
-| Reading images and video, writing, content review | AI |
-| Judgment without agreed criteria, approvals, spending | People |
+| Program | Data processing, metric calculation, rule-based evaluation, step transitions |
+| AI | Unstructured data analysis, content generation, context-based interpretation and review |
+| Person in charge | Judging exceptions, key decisions, cost approval and final sign-off on outputs |
 
-- Unknown values are flagged for checking, not guessed.
-- AI output is validated before it is used.
-- Paid or repeated model calls are subject to approval steps or limits.
+I considered the following principles when applying AI.
+
+- Reliability of data and of the grounds for judgment
+- Withholding judgment on uncertain information and having a person check it
+- Validating the format and content of AI responses
+- Controlling model call costs and the number of repeated runs
+- User approval for key decisions
 
 ## Scope of disclosure
 
-To protect client information and business confidentiality, this portfolio does not
-include real ad creatives, performance data, analysis results, internal evaluation
-criteria or source code. Diagrams were redrawn for publication, and all example data is
-fictional.
+To protect client information and business confidentiality, real ad creatives, ad performance data, analysis results, internal evaluation criteria and source code are not disclosed.
+
+System diagrams and workflows were redrawn for publication, and the example data and outputs in this portfolio are fictional cases created for explanation.

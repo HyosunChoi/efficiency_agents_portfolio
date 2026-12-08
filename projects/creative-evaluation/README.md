@@ -1,34 +1,47 @@
 **English** | [日本語](README_JA.md) | [한국어](README_KO.md) · [← All projects](../../README.md)
 
-# Creative Evaluation Agent — Connecting Performance Numbers with Creative Insight
+# AI-based Ad Creative Evaluation Agent
 
-An AX project undertaken to address a real operational problem. I compared how Claude and
-OpenAI models analyzed real ad creatives, and applied the evaluation results to day-to-day
-work.
+### Building a quantitative and qualitative evaluation system and validating AI models
 
-## 1. Business problem
+An AX project to standardize the judgment criteria used in ad creative evaluation and to support ad operation decisions through quantitative performance analysis and AI-based content analysis.
 
-- Evaluation criteria are hard to apply consistently across creatives.
-- Creatives with little data are easy to judge too early.
-- The most efficient creative and the one that absorbs the most budget may differ.
-- Performance numbers alone do not explain what in a creative drove the response.
-- Before relying on AI, each model's suitability for the task has to be verified.
+I designed and implemented a Python-based performance evaluation engine and multimodal AI analysis, compared how Claude and OpenAI models analyzed real ad creatives, and used the evaluation results at work.
 
-## 2. Approach
+## 1. Background and problem definition
 
-| Stage | Question | Method |
+Running ads requires analyzing the performance of many image and video creatives and repeatedly deciding whether to raise or cut budget and whether to improve a creative.
+
+Performance metrics alone, however, do not show which elements of a creative affected customer response, and different criteria can lead to different judgments on the same creative.
+
+The main improvement tasks were:
+
+- Consistent evaluation criteria for ad creatives
+- Reliable evaluation of creatives with insufficient data samples
+- Performance evaluation that considers both ad efficiency and budget spend
+- Analysis of how performance relates to content elements
+- Validation of whether multimodal AI models suit ad creative evaluation
+
+## 2. Solution strategy and system design
+
+I divided ad creative evaluation into four areas: quantitative evaluation, qualitative evaluation, model validation and integrated evaluation.
+
+| Area | Main purpose | Method |
 |---|---|---|
-| Quantitative evaluation | How did it perform? | Rule engine |
-| Qualitative evaluation | What does the creative contain? | Multimodal LLM |
-| Model validation | Which model suits the task? | Blind benchmark |
-| Integration | Does the interpretation explain the performance? | Designed, including human feedback |
+| Quantitative evaluation | Judge ad performance and the reliability of the evaluation | Python-based rule engine |
+| Qualitative evaluation | Analyze image and video elements and expected customer response | Multimodal LLM |
+| Model validation | Compare evaluation performance and usability of AI models | Blind benchmark |
+| Integrated evaluation | Interpret quantitative performance and qualitative analysis together | Designed integrated evaluation and feedback from the person in charge |
 
-Performance results are withheld from the AI so that it cannot tailor its interpretation to them.
-By design, AI judgment does not change the rule engine's performance classification.
+Quantitative and qualitative evaluation are designed to run independently.
 
-## 3. Workflow
+To reduce the bias of AI interpreting a creative to match known results, no actual performance information is provided at the qualitative evaluation stage.
 
-Solid lines are implemented, dashed lines are designed, and rounded boxes are human work.
+The structure is also separated so that the AI's qualitative judgment cannot arbitrarily change the rule-based quantitative result.
+
+## 3. Evaluation workflow
+
+I designed a step-by-step structure that analyzes performance data and image and video creatives separately, so that both results can be used together.
 
 ```mermaid
 flowchart TD
@@ -44,22 +57,40 @@ flowchart TD
     H -.-> T["Criteria backtesting"]
 ```
 
-## 4. Evaluation framework
+- Solid lines: implemented functions and paths in use
+- Dashed lines: functions at the design stage and later connections
+- Rounded boxes: work done by the person in charge
 
-**Quantitative**
-- Baselines are calculated from aggregated totals of comparable creatives
-- Sample sufficiency is checked first; no final verdict is given when data is insufficient
-- Efficiency and budget delivery are considered together
-- Every verdict comes with its supporting metrics and a recommended action
-- When candidates for the top creative disagree, a person decides
+## 4. Ad creative evaluation framework
 
-**Qualitative**
-- Defined observation items such as opening seconds, hook type, product exposure timing, offer, demonstration, proof and call to action
-- Output includes expected response, confidence, reasons and limitations
+### Quantitative evaluation
 
-## 5. Blind model benchmark
+I designed a rule-based evaluation system that considers performance metrics, data samples and budget spend.
 
-The benchmark is designed to validate models by comparing them under identical conditions, not by impression.
+- Calculate baselines from the aggregated data of comparable creatives
+- Judge evaluation reliability from the sufficiency of the data sample
+- Withhold a final verdict on creatives with insufficient samples
+- Classify creatives considering both ad efficiency and budget spend
+- Present the grounds and recommended operating direction for each result
+- Leave the final decision to the person in charge when candidates for the top creative do not agree
+
+### Qualitative evaluation
+
+I defined the main elements of image and video creatives and designed an analysis structure using multimodal AI.
+
+| Area | Main items |
+|---|---|
+| Initial attention | Opening of the content, elements that draw customer interest |
+| Product delivery | Timing of product exposure, how the product and key benefits are conveyed |
+| Content structure | Message, product demonstration, how the content unfolds |
+| Trust and persuasion | Elements that build trust, offers and calls to action |
+| Output | Expected customer response, grounds, confidence and limitations of the analysis |
+
+## 5. Blind benchmark of AI models
+
+To review objectively whether AI models suit the task, I designed and implemented a blind benchmark that applies the same creatives and analysis conditions.
+
+I compared the analysis results of Claude and OpenAI models on real ad creatives, and used the evaluation results in creative analysis and ad operations at work.
 
 ```mermaid
 flowchart TD
@@ -74,20 +105,30 @@ flowchart TD
     M --> HR(["Human quality review"])
 ```
 
-- Both models receive the same frames, transcript and output format.
-- The comparison step cannot read actual performance until both model runs finish.
-- Directional hits, missed strong creatives and overestimates are reviewed separately.
-- Observation accuracy, reasoning quality, hallucination and usefulness are designated for human review.
+### How the validation works
 
-## 6. Reliability and cost control
+- Each model receives the same video frames, speech transcript and output format
+- Actual performance information is blocked while the models analyze
+- Each model's expected evaluation is compared with the verdict based on actual performance
+- Directional agreement, missed strong creatives and overestimates are distinguished
+- Observation accuracy, soundness of grounds, hallucination and usability are defined as evaluation items for the person in charge
 
-- Output format validation, detection of missing or truncated responses, and retries for Claude responses
-- Failed results are not cached, so they can be run again
-- Results are reused for the same creative, model and settings
-- Estimated cost is shown and approved before paid calls
-- Issues found during execution (video format and size limits, missing response fields) were resolved
+## 6. AI response reliability and operating cost control
+
+I implemented functions to manage response errors and unnecessary spending that can occur when AI models are used for work.
+
+| Area | Implementation |
+|---|---|
+| Response validation | Checks output format and missing required items |
+| Error handling | Retries incomplete Claude responses |
+| Failure handling | Failed analyses are not stored as valid cache and can be run again |
+| Duplicate call prevention | Reuses results for the same creative, model and settings |
+| Cost control | Estimates cost and asks for user approval before paid API calls |
+| Stability improvements | Fixed video format and size problems and missing responses found in actual runs |
 
 ## 7. System architecture
+
+I built a Python-based system that processes performance data and unstructured content data, and connected it to external AI APIs.
 
 ```mermaid
 flowchart TD
@@ -113,48 +154,51 @@ flowchart TD
     LLM --> CMP
 ```
 
-## 8. Example with fictional data
+## 8. Example of evaluation results
 
-The data below is **fictional, created for illustration**, and is not an actual result.
-The “Integrated reading” item illustrates the integration stage, which is designed but not implemented.
+The following is a fictional case written to explain the evaluation structure. It is not client data or an actual model result.
+
+The integrated reading item is a design example of the later integrated evaluation function.
 
 **Tumbler video A**
 
-- Performance: At or above baseline
-- Sample: Sufficient
-- AI observation: Opens with a heat retention demo
-- AI expected response: High
-- Integrated reading (design): Interpretation matches performance
+- Quantitative result: At or above baseline
+- Sample sufficiency: Sufficient
+- AI content analysis: Opening compares heat retention in a demo
+- Expected response: High
+- Example integrated reading: Performance and AI reading agree
 
 **Tumbler image B**
 
-- Performance: Below baseline
-- Sample: Sufficient
-- AI observation: Focus on color line-up, small offer text
-- AI expected response: High
-- Integrated reading (design): AI overestimated, needs review
+- Quantitative result: Below baseline
+- Sample sufficiency: Sufficient
+- AI content analysis: Built around product colors, benefits weakly conveyed
+- Expected response: High
+- Example integrated reading: Review possible AI overestimate
 
 **Tumbler video C**
 
-- Performance: On hold
-- Sample: Insufficient
-- AI observation: Mostly usage scenes, product appears late
-- AI expected response: Low
-- Integrated reading (design): Collect more data
+- Quantitative result: On hold
+- Sample sufficiency: Insufficient
+- AI content analysis: Built around usage scenes, product appears late
+- Expected response: Low
+- Example integrated reading: Re-evaluate after more data
 
-## 9. Implementation scope and use at work
+## 9. Implementation and use at work
 
-| Item | Code | Actual work |
+| Function | Implementation status | Actual execution and use |
 |---|---|---|
-| Engine 01, performance evaluation | Implemented | |
-| Engine 02, multimodal analysis | Implemented for the benchmark | Analyzed real ad creatives |
-| Claude vs OpenAI blind benchmark | Implemented | Model comparison performed |
-| Use of evaluation results | | Applied to day-to-day work |
-| Engine 03, integrated evaluation | Not implemented (design complete) | |
-| End-to-end integrated automation | Not complete | |
+| Engine 01: quantitative performance evaluation | Implemented | — |
+| Engine 02: multimodal AI creative analysis | Implemented for the benchmark | Analyzed real ad creatives |
+| Blind benchmark of AI models | Implemented | Compared Claude and OpenAI models |
+| Use of creative evaluation results | Not applicable | Used in actual work |
+| Engine 03: integrated quantitative and qualitative evaluation | Design complete | Code not implemented |
+| Integrated automation of the whole process | Not implemented | Future development |
 
-## 10. What is not disclosed
+Through this project I separated ad creative evaluation into quantitative judgment and AI-based content analysis, and built the evaluation criteria and model validation procedure into a system.
 
-To protect client information and business confidentiality, real ad creatives, performance
-data, model-by-model results, client information, evaluation thresholds and source code
-are not published. No model accuracy or business improvement figures are claimed.
+## 10. Scope of disclosure
+
+To protect client information and business confidentiality, real ad creatives, ad performance data, model-by-model results, internal evaluation criteria, thresholds and source code are not disclosed.
+
+This portfolio does not present model accuracy or quantitative business improvement figures.
