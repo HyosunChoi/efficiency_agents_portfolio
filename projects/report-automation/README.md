@@ -41,10 +41,12 @@ keyword and product detail sheets.
 
 Fictional figures for illustration; not actual performance.
 
-| Campaign | Previous period | Current period | Draft judgment | Action |
-|---|---|---|---|---|
-| Sample campaign A | ROAS 3.1 | ROAS 3.8 | Consider expanding | (owner input) |
-| Sample campaign B | ROAS 2.9 | ROAS 1.7 | Needs improvement | (owner input) |
+| Campaign | Sample campaign A | Sample campaign B |
+|---|---|---|
+| Previous period | ROAS 3.1 | ROAS 2.9 |
+| Current period | ROAS 3.8 | ROAS 1.7 |
+| Draft judgment | Consider expanding | Needs improvement |
+| Action | (owner input) | (owner input) |
 
 ## 6. Scope
 

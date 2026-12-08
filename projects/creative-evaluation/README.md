@@ -116,13 +116,31 @@ flowchart TD
 ## 8. Example with fictional data
 
 The data below is **fictional, created for illustration**, and is not an actual result.
-The last column illustrates the integration stage, which is designed but not implemented.
+The “Integrated reading” item illustrates the integration stage, which is designed but not implemented.
 
-| Fictional creative | Performance | Sample | AI observation | AI expected response | Integrated reading (design) |
-|---|---|---|---|---|---|
-| Tumbler video A | At or above baseline | Sufficient | Opens with a heat retention demo | High | Interpretation matches performance |
-| Tumbler image B | Below baseline | Sufficient | Focus on color line-up, small offer text | High | AI overestimated, needs review |
-| Tumbler video C | On hold | Insufficient | Mostly usage scenes, product appears late | Low | Collect more data |
+**Tumbler video A**
+
+- Performance: At or above baseline
+- Sample: Sufficient
+- AI observation: Opens with a heat retention demo
+- AI expected response: High
+- Integrated reading (design): Interpretation matches performance
+
+**Tumbler image B**
+
+- Performance: Below baseline
+- Sample: Sufficient
+- AI observation: Focus on color line-up, small offer text
+- AI expected response: High
+- Integrated reading (design): AI overestimated, needs review
+
+**Tumbler video C**
+
+- Performance: On hold
+- Sample: Insufficient
+- AI observation: Mostly usage scenes, product appears late
+- AI expected response: Low
+- Integrated reading (design): Collect more data
 
 ## 9. Implementation scope and use at work
 

@@ -11,11 +11,23 @@ with AI coding tools.
 
 ## Projects
 
-| Project | Business question | What I did |
-|---|---|---|
-| [Creative Evaluation Agent](projects/creative-evaluation/README.md) | Which ad creative works, and why? | Designed a quantitative and qualitative evaluation framework, built a Python evaluation engine and multimodal AI analysis, ran a blind Claude vs OpenAI benchmark on real creatives, and applied the results at work. Also designed the integrated evaluation workflow |
-| [Content Production Workflow](projects/content-workflow/README.md) | How can AI models draft and check content without manual hand-offs? | Designed an agentic workflow based on operational needs at work, then built and verified it: two AI models plan, draft, review and revise, with human approval and clear stop conditions |
-| [Report Automation](projects/report-automation/README.md) | How can recurring ad performance reporting be standardized? | Standardized the process and automated data extraction, validation and rule-based Excel reporting. Used for actual reporting at work |
+### [Creative Evaluation Agent](projects/creative-evaluation/README.md)
+
+**Business question:** Which ad creative works, and why?
+
+**What I did:** Designed a quantitative and qualitative evaluation framework, built a Python evaluation engine and multimodal AI analysis, ran a blind Claude vs OpenAI benchmark on real creatives, and applied the results at work. Also designed the integrated evaluation workflow.
+
+### [Content Production Workflow](projects/content-workflow/README.md)
+
+**Business question:** How can AI models draft and check content without manual hand-offs?
+
+**What I did:** Designed an agentic workflow based on operational needs at work, then built and verified it: two AI models plan, draft, review and revise, with human approval and clear stop conditions.
+
+### [Report Automation](projects/report-automation/README.md)
+
+**Business question:** How can recurring ad performance reporting be standardized?
+
+**What I did:** Standardized the process and automated data extraction, validation and rule-based Excel reporting. Used for actual reporting at work.
 
 ## My role
 
