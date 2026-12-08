@@ -2,7 +2,7 @@
 
 # Creative Evaluation Agent — Connecting Performance Numbers with Creative Insight
 
-An AX project carried out to solve a real operational problem. I compared how Claude and
+An AX project undertaken to address a real operational problem. I compared how Claude and
 OpenAI models analyzed real ad creatives, and applied the evaluation results to day-to-day
 work.
 
@@ -12,7 +12,7 @@ work.
 - Creatives with little data are easy to judge too early.
 - The most efficient creative and the one that absorbs the most budget may differ.
 - Performance numbers alone do not explain what in a creative drove the response.
-- Before relying on AI, it has to be checked which model suits the task.
+- Before relying on AI, each model's suitability for the task has to be verified.
 
 ## 2. Approach
 
@@ -23,7 +23,7 @@ work.
 | Model validation | Which model suits the task? | Blind benchmark |
 | Integration | Does the interpretation explain the performance? | Designed, including human feedback |
 
-The AI is never told the performance results, so it cannot fit its interpretation to them.
+Performance results are withheld from the AI so that it cannot tailor its interpretation to them.
 By design, AI judgment does not change the rule engine's performance classification.
 
 ## 3. Workflow
@@ -48,7 +48,7 @@ flowchart TD
 
 **Quantitative**
 - Baselines are calculated from aggregated totals of comparable creatives
-- Sample sufficiency is checked first; thin data is not given a final verdict
+- Sample sufficiency is checked first; no final verdict is given when data is insufficient
 - Efficiency and budget delivery are considered together
 - Every verdict comes with its supporting metrics and a recommended action
 - When candidates for the top creative disagree, a person decides
@@ -59,10 +59,10 @@ flowchart TD
 
 ## 5. Blind model benchmark
 
-Designed to validate models by comparison under identical conditions, not by impression.
+The benchmark is designed to validate models by comparing them under identical conditions, not by impression.
 
 ```mermaid
-flowchart LR
+flowchart TD
     S["Source creatives"] --> B["Copy with anonymous IDs"]
     B --> C(["Cost estimate and approval"])
     C --> O["OpenAI model"]
@@ -76,21 +76,21 @@ flowchart LR
 
 - Both models receive the same frames, transcript and output format.
 - The comparison step cannot read actual performance until both model runs finish.
-- Directional hits, missed strong creatives and overestimates are viewed separately.
-- Observation accuracy, reasoning quality, hallucination and usefulness are left to human review.
+- Directional hits, missed strong creatives and overestimates are reviewed separately.
+- Observation accuracy, reasoning quality, hallucination and usefulness are designated for human review.
 
 ## 6. Reliability and cost control
 
-- Output format validation, detection of missing or truncated responses, and retry for Claude responses
+- Output format validation, detection of missing or truncated responses, and retries for Claude responses
 - Failed results are not cached, so they can be run again
 - Results are reused for the same creative, model and settings
 - Estimated cost is shown and approved before paid calls
-- Problems found while running (video format and size limits, missing response fields) were fixed
+- Issues found during execution (video format and size limits, missing response fields) were resolved
 
 ## 7. System architecture
 
 ```mermaid
-flowchart LR
+flowchart TD
     subgraph IN["Inputs"]
         X["Ad data in Excel"]
         M["Images and videos"]
@@ -115,7 +115,7 @@ flowchart LR
 
 ## 8. Example with fictional data
 
-The data below was **made up for explanation** and is not an actual result.
+The data below is **fictional, created for illustration**, and is not an actual result.
 The last column illustrates the integration stage, which is designed but not implemented.
 
 | Fictional creative | Performance | Sample | AI observation | AI expected response | Integrated reading (design) |

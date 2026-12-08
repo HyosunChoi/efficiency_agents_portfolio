@@ -7,12 +7,12 @@
 ## 1. 業務課題
 
 広告・売上の定期レポート作成では、抽出、突合、整形の作業を繰り返す必要があり、
-データの扱い方のわずかな違いで数値が変わってしまいます。
+データの扱い方のわずかな違いで数値が変わることがあります。
 
 ## 2. 業務フロー
 
 ```mermaid
-flowchart LR
+flowchart TD
     DB[("Ads and sales database")] -- Read only --> EX["Extract"]
     EX --> CHK{"Totals match?"}
     CHK -- No --> ERR["Report failure"]

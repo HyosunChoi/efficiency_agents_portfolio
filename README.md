@@ -2,18 +2,20 @@
 
 # AI & AX Portfolio — Business Process Automation and Agentic Workflows
 
-I come from data-driven business planning and digital service planning, and I am
-extending that experience into AI transformation (AX). These three projects show how I
-define an operational problem, design the rules and workflow around it, and build the
-solution with AI coding tools.
+**Hyosun Choi**
+
+My background is in data-driven business planning and digital service planning, and I am
+now extending it into AI transformation (AX). These three projects show how I define an
+operational problem, design the rules and workflow around it, and implement the solution
+with AI coding tools.
 
 ## Projects
 
 | Project | Business question | What I did |
 |---|---|---|
-| [Creative Evaluation Agent](projects/creative-evaluation/README.md) | Which ad creative works, and why? | Designed a quantitative and qualitative evaluation framework, built a Python evaluation engine and multimodal AI analysis, ran a blind Claude vs OpenAI benchmark on real creatives, and applied the results at work. Designed the integrated workflow |
-| [Content Production Workflow](projects/content-workflow/README.md) | How can AI models draft and check content without manual hand-offs? | Designed an agentic workflow from operational needs at work, then built and verified it: two AI models plan, draft, review and revise, with human approval and clear stop conditions |
-| [Report Automation](projects/report-automation/README.md) | How can recurring ad performance reporting be standardized? | Standardized the process and automated data extraction, validation and rule-based Excel reporting. Used in actual reporting work |
+| [Creative Evaluation Agent](projects/creative-evaluation/README.md) | Which ad creative works, and why? | Designed a quantitative and qualitative evaluation framework, built a Python evaluation engine and multimodal AI analysis, ran a blind Claude vs OpenAI benchmark on real creatives, and applied the results at work. Also designed the integrated evaluation workflow |
+| [Content Production Workflow](projects/content-workflow/README.md) | How can AI models draft and check content without manual hand-offs? | Designed an agentic workflow based on operational needs at work, then built and verified it: two AI models plan, draft, review and revise, with human approval and clear stop conditions |
+| [Report Automation](projects/report-automation/README.md) | How can recurring ad performance reporting be standardized? | Standardized the process and automated data extraction, validation and rule-based Excel reporting. Used for actual reporting at work |
 
 ## My role
 
@@ -32,7 +34,7 @@ solution with AI coding tools.
 
 - Unknown values are flagged for checking, not guessed.
 - AI output is validated before it is used.
-- Paid or repeated model calls have approval steps or limits.
+- Paid or repeated model calls are subject to approval steps or limits.
 
 ## Scope of disclosure
 

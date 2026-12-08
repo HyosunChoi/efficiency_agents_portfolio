@@ -2,8 +2,8 @@
 
 # Content Production Workflow — Two AI Models Draft and Review, People Approve
 
-An agentic workflow project designed from operational needs at work. This page covers
-its design, implementation and verification by running it.
+An agentic workflow project designed around operational needs at work. This page covers
+its design, implementation and run-based verification.
 
 ## 1. Business problem
 
@@ -42,12 +42,12 @@ Plan approval is a step that can be switched on per request.
 | Version-bound approval | Final sign-off applies to one version; any change voids it |
 | Stop conditions | Revision limit, model call limit, time limit, user stop and resume |
 | Safety | Model tools are disabled or read-only; there is no publishing or payment function |
-| Input isolation | Verified by experiment that personal settings leaked into model input, then fixed it |
+| Input isolation | Confirmed through testing that personal settings were leaking into model input, and fixed the issue |
 
 ## 4. System architecture
 
 ```mermaid
-flowchart LR
+flowchart TD
     U(["User"]) --> UI["Local web UI"]
     UI --> O["Orchestrator<br/>state machine and limits"]
     O --> C["Rule checks"]
@@ -61,7 +61,7 @@ Built with the Python standard library, a local web UI, Claude Code CLI and Code
 
 ## 5. Example with fictional data
 
-Made up for explanation; not an actual run.
+A fictional example for illustration; not an actual run.
 
 | Step | Example |
 |---|---|

@@ -12,7 +12,7 @@
 ## 2. 업무 흐름
 
 ```mermaid
-flowchart LR
+flowchart TD
     DB[("Ads and sales database")] -- Read only --> EX["Extract"]
     EX --> CHK{"Totals match?"}
     CHK -- No --> ERR["Report failure"]
@@ -47,5 +47,5 @@ flowchart LR
 
 ## 6. 범위
 
-규칙 기반 자동화이며 LLM을 사용하지 않습니다. 절감 시간과 사업 효과는 측정하지
+규칙 기반 자동화이며 LLM을 사용하지 않습니다. 업무시간 절감과 사업 효과는 측정하지
 않았습니다.

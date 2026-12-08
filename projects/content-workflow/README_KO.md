@@ -1,14 +1,14 @@
 [English](README.md) | [日本語](README_JA.md) | **한국어** · [← 전체 프로젝트](../../README_KO.md)
 
-# 콘텐츠 제작 워크플로우 — 두 AI가 만들고 검수하고, 사람이 승인한다
+# 콘텐츠 제작 워크플로우 — 두 AI의 제작·검수와 사람의 승인
 
 현업의 업무 요구를 바탕으로 설계한 Agentic Workflow 프로젝트입니다.
 여기서는 설계, 구현, 실행 검증 경험을 소개합니다.
 
 ## 1. 문제
 
-AI 도구 사이에서 프롬프트와 결과를 사람이 옮겨 붙이면 번거롭고, 검수 기준도 대화마다
-달라집니다. 역할, 점검, 종료 조건을 정의한 워크플로우로 바꾸었습니다.
+AI 도구 간에 프롬프트와 결과물을 수작업으로 옮기면 비효율적이고, 검수 기준도 대화마다
+달라집니다. 이를 역할, 점검, 종료 조건이 정의된 워크플로우로 전환했습니다.
 
 ## 2. 워크플로우
 
@@ -46,7 +46,7 @@ flowchart TD
 ## 4. 시스템 아키텍처
 
 ```mermaid
-flowchart LR
+flowchart TD
     U(["User"]) --> UI["Local web UI"]
     UI --> O["Orchestrator<br/>state machine and limits"]
     O --> C["Rule checks"]

@@ -8,7 +8,7 @@ ClaudeとOpenAIのモデルによる分析結果を比較し、評価結果を�
 ## 1. 業務課題
 
 - 素材の評価基準を一貫して適用することが難しい。
-- データが少ない素材を早まって判断しやすい。
+- データの少ない素材は、早計に判断してしまいやすい。
 - 効率が最も高い素材と、予算を多く消化した素材が異なる場合がある。
 - 実績の数値だけでは、素材の何が反応につながったのか分からない。
 - AIに任せる前に、どのモデルがこの業務に適しているかを検証する必要がある。
@@ -61,7 +61,7 @@ flowchart TD
 印象ではなく、同一条件の比較によってモデルを検証するために設計しました。
 
 ```mermaid
-flowchart LR
+flowchart TD
     S["Source creatives"] --> B["Copy with anonymous IDs"]
     B --> C(["Cost estimate and approval"])
     C --> O["OpenAI model"]
@@ -84,12 +84,12 @@ flowchart LR
 - 失敗した結果はキャッシュせず、再実行が可能
 - 同じ素材・モデル・設定の結果は再利用
 - 有料の呼び出し前に想定費用を表示し、承認を取得
-- 実行中に判明した問題（動画の形式・容量、応答の項目欠落）を改善
+- 実行中に判明した問題（動画の形式・容量、応答の項目欠落）に対応
 
 ## 7. システム構成
 
 ```mermaid
-flowchart LR
+flowchart TD
     subgraph IN["Inputs"]
         X["Ad data in Excel"]
         M["Images and videos"]

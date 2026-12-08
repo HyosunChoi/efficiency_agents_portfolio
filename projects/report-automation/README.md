@@ -2,17 +2,17 @@
 
 # Report Automation — Standardizing Recurring Ad Performance Reporting
 
-Automation that was used in actual reporting work.
+An automation project used for actual reporting at work.
 
 ## 1. Business problem
 
-Building recurring ad and sales reports means repeating extraction, cross-checking and
+Producing recurring ad and sales reports involves repeated extraction, cross-checking and
 formatting, and small differences in data rules can change the numbers.
 
 ## 2. Process
 
 ```mermaid
-flowchart LR
+flowchart TD
     DB[("Ads and sales database")] -- Read only --> EX["Extract"]
     EX --> CHK{"Totals match?"}
     CHK -- No --> ERR["Report failure"]
@@ -39,7 +39,7 @@ keyword and product detail sheets.
 
 ## 5. Example with fictional data
 
-Made up for explanation; not actual performance.
+Fictional figures for illustration; not actual performance.
 
 | Campaign | Previous period | Current period | Draft judgment | Action |
 |---|---|---|---|---|
